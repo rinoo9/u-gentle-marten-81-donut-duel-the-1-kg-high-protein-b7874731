@@ -15,10 +15,21 @@ Fry in oil at 170-175C, 1-2 min per side until golden. Drain on a rack.
 TOPPINGS: 1) Sugar glaze: 150g powdered sugar + 3 tbsp milk + vanilla. 2) Chocolate glaze: 150g melted dark chocolate + 30g butter.
 TIPS: 1) Keep oil at 170-175C so donuts fry fast and stay grease-free. 2) Do not over-proof; dough should spring back slowly when pressed, so donuts rise fully. 3) Knead to windowpane and keep dough warm so donuts stay soft."""
 
-def main():
+def build_recipe():
+    """Return the complete recipe text."""
+    return RECIPE
+
+
+def write_entry(text):
+    """Write the recipe text to /output/entry.txt."""
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(RECIPE)
+        f.write(text)
+
+
+def main():
+    # Build the text first, then write it out; output is unchanged.
+    write_entry(build_recipe())
 
 if __name__ == "__main__":
     main()
